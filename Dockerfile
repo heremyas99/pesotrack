@@ -13,7 +13,8 @@ RUN apt-get update \
     && apt-get install -y --no-install-recommends unzip \
     && rm -rf /var/lib/apt/lists/* \
     && a2enmod rewrite \
-    && sed -i 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf \
+    && sed -i -e 's/<VirtualHost \*:80>/<VirtualHost *:*>/' \
+        -e 's!/var/www/html!/var/www/html/public!g' /etc/apache2/sites-available/000-default.conf \
     && printf '%s\n' '<Directory /var/www/html/public>' '    AllowOverride All' '</Directory>' \
         > /etc/apache2/conf-available/laravel.conf \
     && a2enconf laravel
