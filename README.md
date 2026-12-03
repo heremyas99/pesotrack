@@ -87,7 +87,7 @@ The Laravel test suite passed both tests. The Docker image still needs a build o
 
 ## Free Render deployment
 
-**Status:** Pending confirmation of the GitHub account and Render workspace. The local repository is ready to push. Once the destination is confirmed, create the standalone GitHub repository, grant Render access to it, and create the web service. The public URL will be recorded after the browser checks pass on Render.
+**Status:** The `main` branch is available in the private `heremyas99/pesotrack` repository. Render could not fetch it during service creation. To continue with a private repository, connect the GitHub account in Render's Git Deployment Credentials and give the Render GitHub App access to `heremyas99/pesotrack`. Then create the web service and verify the public URL. [Configure Render's GitHub App](https://github.com/apps/render/installations/new)
 
 Push `main` to a standalone GitHub repository that Render can access. In Render, create a **Web Service** from that repository, choose **Docker** and the **Free** instance, and use the root `Dockerfile`. Set `APP_ENV=production`, `APP_DEBUG=false`, and a fresh `APP_KEY` generated with `php artisan key:generate --show` in the Render environment. Keep the key out of Git. The container serves Laravel's `public` directory on `0.0.0.0` using Render's `PORT`. Run the demo checks again on the service URL to verify the public deployment.
 
